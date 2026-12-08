@@ -280,6 +280,7 @@ const handleHit = (e) => {
                   <span>{TOTAL_TARGETS - completed} TARGETS LEFT</span>
                 </div>
 
+                
                 {target && (
                   <button
                     key={target.key}
@@ -291,12 +292,19 @@ const handleHit = (e) => {
                       height: target.size,
                     }}
                     onPointerDown={handleHit}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleHit(e);
+                      }
+                    }}
                     aria-label="Hit target"
                   >
                     <span className="target-ring" />
                     <span className="target-center" />
                   </button>
                 )}
+
 
                 {lastHit !== null && (
                   <div className="last-hit">

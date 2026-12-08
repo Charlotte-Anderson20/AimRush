@@ -321,6 +321,11 @@ button {
   transform: scale(.9);
 }
 
+.target:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 5px;
+}
+
 @keyframes target-in {
   from { transform: scale(.65); opacity: .3; }
   to { transform: scale(1); opacity: 1; }
